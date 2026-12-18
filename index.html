@@ -1,193 +1,220 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-	<title>在线进制转换Numeration System</title>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="keywords" content="在线工具,颜色转换,进制转换">
-	<meta name="description" content="十六进制颜色和十进制颜色相互转换;二进制是Binary,简写为B;八进制是Octal,简写为O或Q;十进制为Decimal,简写为D;十六进制为Hexadecimal,简写为H">
-	<link rel="icon" type="image/png" sizes="70x70" href="favicon.png">
-	<!-- <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon"> -->
-	<link rel="stylesheet" type="text/css" href="NumerationSystem.css"> 
-	<script type="text/javascript" src="jquery-3.5.1.js"></script>
-	<script type="text/javascript" src="NumerationSystem.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在线颜色进制转换器，支持十六进制和十进制双向转换、RGB、ARGB、RGBA、HSL、取色和透明度查询。">
+  <title>Color · 颜色转换器</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    try {
+      if (JSON.parse(localStorage.getItem('color.theme')) === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <script defer src="js/color.js"></script>
+  <script defer src="js/app.js"></script>
 </head>
 <body>
-	<div class="wrapper">
-		<div class="main">
-			<div class="toolcontrol">
-				<div class="buttons">
-					<button class="btn-refresh" onclick="window.location.reload();">刷新</button>
-					<button class="btn-hidetable" style="background: #fa0;">显示背景</button>
-					<button class="btn-opacity">显示对照表</button>
-					<button class="btn-full">全屏显示</button>
-				</div>
-			</div>
-			<div class="sign-frame">
-				<table border="0">
-					<tr>
-						<td>	
-							<a href="https://v1.hitokoto.cn/" target="_blank" class="hitokoto_sign">一言语录调用失败！</a>
-						</td>
-					</tr>
-				</table>
-				<table border="0">
-					<tr>
-						<td align="right" width="500px">——『
-							<span class="hitokoto_from">一言语录调用失败！</span>』
-						</td>
-					</tr>
-				</table>
-			</div>
-			<div class="colortranslate">
-				<table border="1" style="background-color:#fff7;margin-top:20px;text-align: center;">
-					<tr>
-						<td> </td>
-						<th><font size="5">颜色进制转换</font></th>
-						<td width="160px">RGB(A)</td>
-					</tr>
-					<tr height="40px">
-						<td width="120px" align="right">
-							<label for="input-hex">十六进制</label>
-						</td>
-						<td width="400px">
-							<input class="input-hex" type="search" name="hex" placeholder="如:ff00aaff" value="" onkeyup="value=value.replace(/[^a-fA-F0-9]/ig,'')">
-							<!-- value=value.replace(/[^\w\.\/]/ig,'') -->
-							<div class="color"><span class="preview1">预览</span></div>
-						</td>
-						<td><span class="rgb1">(NaN,NaN,NaN)</span></td>
-					</tr>
-					<tr height="40px">
-						<td>
-						</td>
-						<td colspan="1">
-							<div class="translate">
-								<button class="translate-hex2dec">16转10 ⇩</button>
-								<!-- ☟⇩ -->
-								<button class="translate-dec2hex">10转16 ⇧</button>
-								<!-- ☝⇧ -->
-							</div>
-						</td>
-						<td><button class="opacitybtn">透明度对照表</button></td>
-					</tr>
-					<tr height="40px">
-						<td align="right">
-							<label for="input-dec">十进制</label>
-						</td>
-						<td>
-							<input class="input-dec" type="search" name="decimal" placeholder="如:4294967295" value="" onkeyup="value=value.replace(/[^0-9]/ig,'')">
-							<div class="color"><span class="preview2">预览</span></div>
-						</td>
-						<td><span class="rgb2">(NaN,NaN,NaN)</span></td>
-					</tr>
-				</table>
-			</div>
-			<table border="0" class="opacity" style="display:none;background-color:#fff7;margin:20px 0;text-align:center;">
-				<th colspan="4"><font size="5">透明度对照表</font></th>
-				<tr>
-					<th width="80px">百分比</th>
-					<th width="80px">16进制</th>
-					<th width="80px">Opacity</th>
-					<th width="80px">图示</th>
-				</tr>
-				<tr>
-					<td>0%</td><td>FF</td><td>1</td>
-					<td class="legend"><span class="legend-color" style="background:#123456FF">#FF</span></td>
-				</tr>
-				<tr>
-					<td>5%</td><td>F2</td><td>0.95</td>
-					<td class="legend"><span class="legend-color" style="background:#123456F2">#F2</span></td>
-				</tr>
-				<tr>
-					<td>10%</td><td>E5</td><td>0.90</td>
-					<td class="legend"><span class="legend-color" style="background:#123456E5">#E5</span></td>
-				</tr>
-				<tr>
-					<td>15%</td><td>D8</td><td>0.85</td>
-					<td class="legend"><span class="legend-color" style="background:#123456D8">#D8</span></td>
-				</tr>
-				<tr>
-					<td>20%</td><td>CC</td><td>0.80</td>
-					<td class="legend"><span class="legend-color" style="background:#123456CC">#CC</span></td>
-				</tr>
-				<tr>
-					<td>25%</td><td>BF</td><td>0.75</td>
-					<td class="legend"><span class="legend-color" style="background:#123456BF">#BF</span></td>
-				</tr>
-				<tr>
-					<td>30%</td><td>B2</td><td>0.70</td>
-					<td class="legend"><span class="legend-color" style="background:#123456B2">#B2</span></td>
-				</tr>
-				<tr>
-					<td>35%</td><td>A5</td><td>0.65</td>
-					<td class="legend"><span class="legend-color" style="background:#123456A5">#A5</span></td>
-				</tr>
-				<tr>
-					<td>40%</td><td>99</td><td>0.60</td>
-					<td class="legend"><span class="legend-color" style="background:#12345699">#99</span></td>
-				</tr>
-				<tr>
-					<td>45%</td><td>8C</td><td>0.55</td>
-					<td class="legend"><span class="legend-color" style="background:#1234568C">#8C</span></td>
-				</tr>
-				<tr>
-					<td>50%</td><td>7F</td><td>0.50</td>
-					<td class="legend"><span class="legend-color" style="background:#1234567F">#7F</span></td>
-				</tr>
-				<tr>
-					<td>55%</td><td>72</td><td>0.45</td>
-					<td class="legend"><span class="legend-color" style="background:#12345672">#72</span></td>
-				</tr>
-				<tr>
-					<td>60%</td><td>66</td><td>0.40</td>
-					<td class="legend"><span class="legend-color" style="background:#12345666">#66</span></td>
-				</tr>
-				<tr>
-					<td>65%</td><td>59</td><td>0.35</td>
-					<td class="legend"><span class="legend-color" style="background:#12345659">#59</span></td>
-				</tr>
-				<tr>
-					<td>70%</td><td>4C</td><td>0.30</td>
-					<td class="legend"><span class="legend-color2" style="background:#1234564C">#4C</span></td>
-				</tr>
-				<tr>
-					<td>75%</td><td>3F</td><td>0.25</td>
-					<td class="legend"><span class="legend-color2" style="background:#1234563F">#3F</span></td>
-				</tr>
-				<tr>
-					<td>80%</td><td>33</td><td>0.20</td>
-					<td class="legend"><span class="legend-color2" style="background:#12345633">#33</span></td>
-				</tr>
-				<tr>
-					<td>85%</td><td>26</td><td>0.15</td>
-					<td class="legend"><span class="legend-color2" style="background:#12345626">#26</span></td>
-				</tr>
-				<tr>
-					<td>90%</td><td>19</td><td>0.10</td>
-					<td class="legend"><span class="legend-color2" style="background:#12345619">#19</span></td>
-				</tr>
-				<tr>
-					<td>95%</td><td>0C</td><td>0.05</td>
-					<td class="legend"><span class="legend-color2" style="background:#1234560C">#0C</span></td>
-				</tr>
-				<tr>
-					<td>100%</td><td>00</td><td>0</td>
-					<td class="legend"><span class="legend-color2" style="background:#12345600">#00</span></td>
-				</tr>
-			</table>		
-		</div>
-	</div>
-	<script>
-		$.get("https://v1.hitokoto.cn/?c=b&c=d&c=e&c=f&c=g&c=h&c=j&",function(data,status){
-			if (status == 'success'){
-				$('.hitokoto_sign').text(data.hitokoto);
-				$('.hitokoto_sign').attr('href', 'https://v1.hitokoto.cn/?c=b&c=d&c=e&c=f&c=g&c=h&c=j&id=' + data.id)
-				$('.hitokoto_from').text(data.from);
-			}else{
-				$('.hitokoto_text').text('获取出错！');
-			}
-		});
-	</script>
-	<script type="text/javascript" src="TimerHooker.js"></script>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><path d="M3 9h18M3 15h18M9 9v11.5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.8 2.8 0 1 1 4.6 2.1c-1 .8-1.8 1.2-1.8 2.5M12 17h.01"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 14a9.2 9.2 0 0 1-11-11A9.4 9.4 0 1 0 21 14Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1.8V4m0 16v2.2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M3 15v4a2 2 0 0 0 2 2h4m12-6v4a2 2 0 0 1-2 2h-4"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M9 21v-6H3m18 0h-6v6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.6"/><path d="M15.8 5V4.7A1.7 1.7 0 0 0 14 3H5a2 2 0 0 0-2 2v9a1.8 1.8 0 0 0 1.8 1.8H5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.6 2.99 6.1 6.74 1-4.9 4.77 1.17 6.69-6-3.17-6 3.17 1.16-6.69L2.27 9.7 9 8.7Z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-7.5 7.5M10 21H3v-7m0 7 7.5-7.5"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 21.4a9.4 9.4 0 1 1 9.4-9.4c0 3-1.75 4.4-4.1 4.4h-2.7a1.6 1.6 0 0 0-1.36 2.42c.89 1.46.22 2.58-1.24 2.58Z"/><path d="M6.9 13.1h.01M8.1 8.8h.01M12.3 6.8h.01M16.8 9h.01" stroke-width="2.9"/></symbol>
+    <symbol id="i-pipette" viewBox="0 0 24 24"><path d="m14 5 2.8-2.7a3 3 0 0 1 4.1 4.2l-2.6 2.7M11.6 4.4l7.5 7.5m-2.2-2.1L7.1 19.6 2.4 21l1.5-4.7 9.8-9.8"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="3.4" transform="rotate(-12 12 12)"/><path stroke-width="3" d="M7.2 9h.01M12 12h.01M16.8 15h.01"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 7h17m-4.5-4.5L20 7l-4.5 4.5M21 17H4m4.5-4.5L4 17l4.5 4.5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.2 7"/></symbol>
+    <symbol id="i-colors" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 4v5h5M3.3 9A9.2 9.2 0 1 1 4 16M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2.7C11 6 12.7 18 18 18h3m-4-4 4 4-4 4M3 18h2.7c1.5 0 2.9-1.3 4.2-3.1m4.2-5.8C15.2 7.4 16.5 6 18 6h3m-4-4 4 4-4 4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.2 4.7 4.7L19.5 6.6" stroke-width="2.6"/></symbol>
+  </svg>
+
+  <header>
+    <div class="container top">
+      <h1><img src="favicon.svg" width="38" height="38" alt=""><span lang="en">Color</span><small>颜色转换器</small></h1>
+      <nav aria-label="工具">
+        <button id="open-table" title="透明度对照表" aria-label="透明度对照表" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-table"/></svg><span>透明度对照表</span></button>
+        <button id="help" title="使用说明" aria-label="使用说明" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-help"/></svg><span>使用说明</span></button>
+        <span class="separator"></span>
+        <button class="icon" id="full" title="全屏显示" aria-label="全屏显示"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
+        <button class="icon" id="theme" title="深色模式" aria-label="深色模式"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card picker" aria-labelledby="picker-title">
+      <div class="sample checker">
+        <div class="swatch">
+          <div class="sample-code">
+            <button data-copy="code" title="复制带前缀的色值" aria-label="复制带前缀的色值"><span id="code">#3B68F0</span><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+            <p id="sample-rgb">rgb(59, 104, 240)</p>
+          </div>
+          <div class="sample-actions">
+            <button id="favorite" aria-pressed="false" aria-label="收藏颜色" title="收藏颜色"><svg aria-hidden="true"><use href="#i-star"/></svg></button>
+            <button id="expand" aria-haspopup="dialog" aria-label="放大预览颜色" title="放大预览颜色"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="picker-body">
+        <div class="row">
+          <h2 id="picker-title"><svg aria-hidden="true"><use href="#i-palette"/></svg>调色板</h2>
+          <div class="picker-tools">
+            <button id="pick" class="action" title="使用取色器"><svg aria-hidden="true"><use href="#i-pipette"/></svg><span>取色器</span></button>
+            <input id="native-color" type="color" aria-label="系统取色器" tabindex="-1" hidden>
+            <button class="action" id="random"><svg aria-hidden="true"><use href="#i-dice"/></svg>随机颜色</button>
+          </div>
+        </div>
+
+        <div id="area" role="slider" tabindex="0" aria-label="饱和度和明度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" aria-describedby="area-hint">
+          <span id="cursor"></span>
+        </div>
+        <span class="sr-only" id="area-hint">左右方向键调整饱和度，上下方向键调整明度，按住 Shift 可加快调整。</span>
+        <div class="slider">
+          <label for="hue">色相</label>
+          <input type="range" id="hue" min="0" max="360" value="225">
+          <output id="hue-value" for="hue">225°</output>
+        </div>
+        <div class="slider">
+          <label for="alpha">不透明度</label>
+          <input type="range" id="alpha" min="0" max="100" step="1" value="100">
+          <output id="alpha-value" for="alpha">100%</output>
+        </div>
+      </div>
+    </section>
+
+    <section class="card converter" aria-labelledby="convert-title">
+      <div class="row">
+        <h2 id="convert-title"><svg aria-hidden="true"><use href="#i-swap"/></svg>颜色转换</h2>
+        <button class="action" id="reset" title="恢复默认颜色"><svg aria-hidden="true"><use href="#i-reset"/></svg>重置</button>
+      </div>
+      <div class="modes" role="group" aria-label="颜色字节顺序">
+        <button data-mode="RGB" aria-pressed="true">RGB <small>6 位</small></button>
+        <button data-mode="ARGB" aria-pressed="false">ARGB <small>8 位</small></button>
+        <button data-mode="RGBA" aria-pressed="false">RGBA <small>8 位</small></button>
+      </div>
+
+      <div class="value">
+        <div class="row">
+          <label for="hex">十六进制 <span>HEX</span></label>
+          <span id="order">RRGGBB</span>
+        </div>
+        <div class="field">
+          <input id="hex" value="3B68F0" placeholder="例如 3B68F0" aria-describedby="order error" spellcheck="false" autocomplete="off" autocapitalize="characters">
+          <button data-copy="hex" aria-label="复制十六进制数字" title="复制十六进制数字（不含前缀）"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+        </div>
+      </div>
+      <div class="value">
+        <div class="row">
+          <label for="decimal">十进制 <span>DEC</span></label>
+          <span id="limit">0 – 16,777,215</span>
+        </div>
+        <div class="field">
+          <input id="decimal" inputmode="numeric" value="3893488" placeholder="例如 3893488" aria-describedby="limit error" autocomplete="off" spellcheck="false">
+          <button data-copy="decimal" aria-label="复制十进制数字" title="复制十进制数字"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+        </div>
+      </div>
+
+      <div class="value">
+        <div class="row">
+          <h3>颜色通道</h3>
+          <span>0 – 255</span>
+        </div>
+        <div class="channels">
+          <label class="field"><span>R</span><input id="r" inputmode="numeric" value="59" aria-label="红色通道" aria-describedby="error" autocomplete="off" spellcheck="false"></label>
+          <label class="field"><span>G</span><input id="g" inputmode="numeric" value="104" aria-label="绿色通道" aria-describedby="error" autocomplete="off" spellcheck="false"></label>
+          <label class="field"><span>B</span><input id="b" inputmode="numeric" value="240" aria-label="蓝色通道" aria-describedby="error" autocomplete="off" spellcheck="false"></label>
+          <label class="field"><span>A</span><input id="a" inputmode="numeric" value="255" aria-label="不透明度通道" aria-describedby="error" autocomplete="off" spellcheck="false"></label>
+        </div>
+      </div>
+
+      <div class="css-values">
+        <div class="field">
+          <label for="rgb">RGB</label>
+          <input id="rgb" spellcheck="false" autocomplete="off" aria-label="RGB 或 RGBA 颜色" aria-describedby="error">
+          <button data-copy="rgb" aria-label="复制 RGB 颜色" title="复制 RGB 颜色"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+        </div>
+        <div class="field">
+          <label for="hsl">HSL</label>
+          <input id="hsl" spellcheck="false" autocomplete="off" aria-label="HSL 或 HSLA 颜色" aria-describedby="error">
+          <button data-copy="hsl" aria-label="复制 HSL 颜色" title="复制 HSL 颜色"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+        </div>
+      </div>
+      <p id="error" role="alert"></p>
+    </section>
+
+    <section class="card library" aria-label="色板">
+      <div class="row">
+        <div class="categories" role="group" aria-label="颜色分组">
+          <button data-list="common" aria-pressed="true"><svg aria-hidden="true"><use href="#i-colors"/></svg>常用颜色</button>
+          <button data-list="recent" aria-pressed="false"><svg aria-hidden="true"><use href="#i-history"/></svg>最近使用</button>
+          <button data-list="saved" aria-pressed="false"><svg aria-hidden="true"><use href="#i-star"/></svg>我的收藏</button>
+        </div>
+        <button id="next" class="action"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>换一组</button>
+        <button id="clear-recent" class="action" hidden>清空</button>
+      </div>
+      <div id="chips"></div>
+      <p id="empty" hidden></p>
+    </section>
+  </main>
+
+  <dialog id="chart" aria-labelledby="chart-title">
+    <div class="dialog-head row">
+      <h2 id="chart-title"><svg aria-hidden="true"><use href="#i-table"/></svg>透明度对照表</h2>
+      <button class="icon" data-close aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="table-options row">
+      <label for="rounding">Alpha 取整</label>
+      <select id="rounding">
+        <option value="round">四舍五入</option>
+        <option value="floor">向下取整（原版）</option>
+      </select>
+    </div>
+    <div class="table-head">
+      <span>透明度</span><span>不透明度</span><span>HEX</span><span>DEC</span><span>预览</span>
+    </div>
+    <div id="rows" aria-label="选择不透明度"></div>
+    <p class="note">点选一行即可应用到当前颜色。Alpha 为 255 时完全不透明。</p>
+  </dialog>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-head row">
+      <h2 id="guide-title"><svg aria-hidden="true"><use href="#i-help"/></svg>使用说明</h2>
+      <button class="icon" data-close aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="explain">
+      <h3>双向转换</h3>
+      <p>直接编辑十六进制、十进制、通道或 CSS 颜色值，其他栏会同步更新。按 Enter 确认，输入有误时可按 Esc 恢复。</p>
+      <h3>如何选择字节顺序</h3>
+      <dl>
+        <dt>RGB</dt><dd><code>RRGGBB</code>，例如 <code>FF0000</code> 为红色。</dd>
+        <dt>ARGB</dt><dd><code>AARRGGBB</code>，例如 <code>80FF0000</code> 为约 50% 不透明的红色。</dd>
+        <dt>RGBA</dt><dd><code>RRGGBBAA</code>，同一种红色写作 <code>FF000080</code>。</dd>
+      </dl>
+      <p>在 RGB 模式下，直接输入 8 位数字默认按 ARGB 解析。带 <code>#</code> 的 8 位值按 CSS 的 RGBA 解析，带 <code>0x</code> 的按 ARGB 解析。支持 <code>#RGB</code> 和 <code>#RGBA</code> 简写。</p>
+      <p>十进制按所选模式补齐前导零。在 RGB 模式下输入超过 16,777,215 的数会切换到 ARGB。切回 RGB 会去掉透明度。</p>
+      <h3>取色与复制</h3>
+      <p>拖动调色板，或用方向键微调。点击预览色值可复制带前缀的代码，点击 HEX 栏右侧图标只复制数字和字母。最近使用和收藏保存在当前浏览器中。</p>
+    </div>
+  </dialog>
+
+  <dialog class="checker" id="viewer" aria-label="颜色预览">
+    <div class="swatch">
+      <button class="icon" data-close aria-label="关闭颜色预览" title="关闭预览"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      <button data-copy="code" title="复制色值"><span id="viewer-code"></span><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>请启用 JavaScript 以使用颜色转换器。</noscript>
 </body>
 </html>
